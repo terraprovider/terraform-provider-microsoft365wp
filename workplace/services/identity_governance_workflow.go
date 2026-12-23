@@ -413,24 +413,24 @@ var identityGovernanceWorkflowResourceSchema = schema.Schema{
 		},
 		"created_by": schema.SingleNestedAttribute{
 			Computed: true,
-			Attributes: map[string]schema.Attribute{ // user
+			Attributes: map[string]schema.Attribute{ // directoryObject
 				"id": schema.StringAttribute{
 					Computed:            true,
-					MarkdownDescription: "The user identifier.",
+					MarkdownDescription: "The unique identifier for the object. For example, 12345678-9abc-def0-1234-56789abcde. The value of the **id** property is often but not exclusively in the form of a GUID; treat it as an opaque identifier and do not rely on it being a GUID. Key. Not nullable. Read-only.",
 				},
 			},
 			PlanModifiers:       []planmodifier.Object{wpplanmodifier.ObjectUseStateForUnknown()},
-			MarkdownDescription: "The unique identifier of the Microsoft Entra user that created the [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta) object. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents an Azure Active Directory user object. Also see [Microsoft docs for user](https://learn.microsoft.com/en-us/graph/api/resources/intune-mam-user?view=graph-rest-beta). <br> ",
+			MarkdownDescription: "The unique identifier of the Microsoft Entra user that created the [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta) object. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents a Microsoft Entra object. The **directoryObject** type is the base type for the following directory entity types generally referred to as directory objects:. Also see [Microsoft docs for directoryObject](https://learn.microsoft.com/en-us/graph/api/resources/directoryobject?view=graph-rest-beta). <br> ",
 		},
 		"last_modified_by": schema.SingleNestedAttribute{
 			Computed: true,
-			Attributes: map[string]schema.Attribute{ // user
+			Attributes: map[string]schema.Attribute{ // directoryObject
 				"id": schema.StringAttribute{
 					Computed:            true,
-					MarkdownDescription: "The user identifier.",
+					MarkdownDescription: "The unique identifier for the object. For example, 12345678-9abc-def0-1234-56789abcde. The value of the **id** property is often but not exclusively in the form of a GUID; treat it as an opaque identifier and do not rely on it being a GUID. Key. Not nullable. Read-only.",
 				},
 			},
-			MarkdownDescription: "The user who last modified the [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta) object. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents an Azure Active Directory user object. Also see [Microsoft docs for user](https://learn.microsoft.com/en-us/graph/api/resources/intune-mam-user?view=graph-rest-beta). <br> ",
+			MarkdownDescription: "The user who last modified the [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta) object. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents a Microsoft Entra object. The **directoryObject** type is the base type for the following directory entity types generally referred to as directory objects:. Also see [Microsoft docs for directoryObject](https://learn.microsoft.com/en-us/graph/api/resources/directoryobject?view=graph-rest-beta). <br> ",
 		},
 		"tasks": schema.ListNestedAttribute{
 			Optional: true,

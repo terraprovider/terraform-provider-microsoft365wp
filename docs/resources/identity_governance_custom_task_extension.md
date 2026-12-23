@@ -275,10 +275,10 @@ resource "microsoft365wp_identity_governance_custom_task_extension" "test" {
 
 ### Read-Only
 
-- `created_by` (Attributes) The unique identifier of the Microsoft Entra user that created the custom task extension. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents an Azure Active Directory user object. Also see [Microsoft docs for user](https://learn.microsoft.com/en-us/graph/api/resources/intune-mam-user?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--created_by))
+- `created_by` (Attributes) The unique identifier of the Microsoft Entra user that created the custom task extension. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents a Microsoft Entra object. The **directoryObject** type is the base type for the following directory entity types generally referred to as directory objects:. Also see [Microsoft docs for directoryObject](https://learn.microsoft.com/en-us/graph/api/resources/directoryobject?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--created_by))
 - `created_date_time` (String) When the custom task extension was created. <br/> Supports `$filter`(`lt`, `le`, `gt`, `ge`, `eq`, `ne`) and `$orderby`.
 - `id` (String) Supports `$filter`(`eq`, `ne`) and `$orderby`.
-- `last_modified_by` (Attributes) The unique identifier of the Microsoft Entra user that modified the custom task extension last. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents an Azure Active Directory user object. Also see [Microsoft docs for user](https://learn.microsoft.com/en-us/graph/api/resources/intune-mam-user?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--last_modified_by))
+- `last_modified_by` (Attributes) The unique identifier of the Microsoft Entra user that modified the custom task extension last. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents a Microsoft Entra object. The **directoryObject** type is the base type for the following directory entity types generally referred to as directory objects:. Also see [Microsoft docs for directoryObject](https://learn.microsoft.com/en-us/graph/api/resources/directoryobject?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--last_modified_by))
 - `last_modified_date_time` (String) When the custom extension was last modified. <br/> Supports `$filter`(`lt`, `le`, `gt`, `ge`, `eq`, `ne`) and `$orderby`.
 
 <a id="nestedatt--endpoint_configuration"></a>
@@ -372,7 +372,7 @@ Optional:
 
 Read-Only:
 
-- `id` (String) The user identifier.
+- `id` (String) The unique identifier for the object. For example, 12345678-9abc-def0-1234-56789abcde. The value of the **id** property is often but not exclusively in the form of a GUID; treat it as an opaque identifier and do not rely on it being a GUID. Key. Not nullable. Read-only.
 
 
 <a id="nestedatt--last_modified_by"></a>
@@ -380,7 +380,7 @@ Read-Only:
 
 Read-Only:
 
-- `id` (String) The user identifier.
+- `id` (String) The unique identifier for the object. For example, 12345678-9abc-def0-1234-56789abcde. The value of the **id** property is often but not exclusively in the form of a GUID; treat it as an opaque identifier and do not rely on it being a GUID. Key. Not nullable. Read-only.
 
 ## Import
 

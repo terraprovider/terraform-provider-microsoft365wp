@@ -220,8 +220,11 @@ var conditionalAccessPolicyResourceSchema = schema.Schema{
 							MarkdownDescription: "Filter that defines rules based on custom security attribute tags to include/exclude agent identities in the policy. / Represents filter in the policy scope. Also see [Microsoft docs for conditionalAccessFilter](https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccessfilter?view=graph-rest-beta). <br> ",
 						},
 						"exclude_agent_id_service_principals": schema.SetAttribute{
-							ElementType:         types.StringType,
-							Optional:            true,
+							ElementType: types.StringType,
+							Optional:    true,
+							Validators: []validator.Set{
+								wpvalidator.TranslateGraphMissingWithTfDefault(tftypes.Set{ElementType: tftypes.String}),
+							},
 							PlanModifiers:       []planmodifier.Set{wpdefaultvaluemodifier.SetDefaultValueEmpty()},
 							Computed:            true,
 							MarkdownDescription: "Agent identity object IDs excluded from the policy. <br/> The _provider_ default value is `[]`.",
@@ -234,8 +237,11 @@ var conditionalAccessPolicyResourceSchema = schema.Schema{
 							MarkdownDescription: "Service principal IDs excluded from the policy scope. <br/> The _provider_ default value is `[]`.",
 						},
 						"include_agent_id_service_principals": schema.SetAttribute{
-							ElementType:         types.StringType,
-							Optional:            true,
+							ElementType: types.StringType,
+							Optional:    true,
+							Validators: []validator.Set{
+								wpvalidator.TranslateGraphMissingWithTfDefault(tftypes.Set{ElementType: tftypes.String}),
+							},
 							PlanModifiers:       []planmodifier.Set{wpdefaultvaluemodifier.SetDefaultValueEmpty()},
 							Computed:            true,
 							MarkdownDescription: "Agent identity object IDs included in the policy. <br/> The _provider_ default value is `[]`.",

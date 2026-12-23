@@ -1,5 +1,29 @@
 # `microsoft365wp` Terraform Provider Changelog
 
+## 0.22.0 (2026-12-23)
+
+### security
+
+- The release binaries on GitHub and in the public registries are built with Go 1.27.5 instead of 1.27.4 and `golang.org/x/net` v0.64.0, which fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052 (mostly excessive CPU or memory usage in `net/http`, `mime/multipart` and `encoding/json`)
+
+### added
+
+- [device_configuration_assignment](https://registry.terraform.io/providers/terraprovider/microsoft365wp/latest/docs/resources/device_configuration_assignment): New resource and data sources for a single assignment of a device configuration. It leaves all other assignments of the policy alone, e.g. for policies that are managed outside of this provider. Do not use it for policies managed with `microsoft365wp_device_configuration` or `microsoft365wp_device_configuration_custom`, as these always write the complete list of assignments. Thanks to mmarcinkevic for GitHub PR #29 / issue #30
+
+### fixed
+
+- [conditional_access_policy](https://registry.terraform.io/providers/terraprovider/microsoft365wp/latest/docs/resources/conditional_access_policy): Every plan showed a difference for `exclude_agent_id_service_principals` in `client_applications` if no agent identities were excluded, as MS Graph omits the empty collection. A missing collection is now read as empty, also for `include_agent_id_service_principals` (GH #42)
+- [device_management_configuration_policy](https://registry.terraform.io/providers/terraprovider/microsoft365wp/latest/docs/resources/device_management_configuration_policy): Assignments are now removed before a policy is deleted. MS Graph could otherwise keep the assignments of deleted policies with ADMX-backed settings internally, and assignment filters used in them could no longer be deleted (error 400, "An assignment filter is associated with existing assignments")
+
+### changed
+
+- Update MS Graph metadata & docs
+
+### breaking
+
+- [cloud_pc_device_image](https://registry.terraform.io/providers/terraprovider/microsoft365wp/latest/docs/data-sources/cloud_pc_device_image): The data source no longer has the attribute `status_details`, as Microsoft has removed the deprecated property from MS Graph. Use `error_code` instead
+
+
 ## 0.21.8 (2026-11-27)
 
 ### changed

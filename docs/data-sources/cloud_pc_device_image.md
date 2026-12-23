@@ -82,5 +82,4 @@ output "microsoft365wp_cloud_pc_device_image" {
 - `scope_ids` (Set of String) The scope IDs of the corresponding permission. Currently, it's the Intune scope tag ID.
 - `size_in_gb` (Number) The size of the image in GB. For example, `64`.
 - `source_image_resource_id` (String) The unique identifier (ID) of the source image resource on Azure. The required ID format is: "/subscriptions/{subscription-id}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/images/{imageName}".
-- `status_details` (String) _Provider_ allowed values are: `internalServerError`, `sourceImageNotFound`, `osVersionNotSupported`, `sourceImageInvalid`, `sourceImageNotGeneralized`, `unknownFutureValue`, `vmAlreadyAzureAdjoined`, `paidSourceImageNotSupport`, `sourceImageNotSupportCustomizeVMName`, `sourceImageSizeExceedsLimitation`.
 - `version` (String) The image version. For example, `0.0.1` and `1.5.13`.

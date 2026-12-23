@@ -99,13 +99,6 @@ var cloudPcDeviceImageResourceSchema = schema.Schema{
 			},
 			MarkdownDescription: "The status of the image on the Cloud PC. Read-only. <br/> _Provider_ allowed values are: `pending`, `ready`, `failed`, `unknownFutureValue`, `warning`.",
 		},
-		"status_details": schema.StringAttribute{
-			Optional: true,
-			Validators: []validator.String{
-				stringvalidator.OneOf("internalServerError", "sourceImageNotFound", "osVersionNotSupported", "sourceImageInvalid", "sourceImageNotGeneralized", "unknownFutureValue", "vmAlreadyAzureAdjoined", "paidSourceImageNotSupport", "sourceImageNotSupportCustomizeVMName", "sourceImageSizeExceedsLimitation"),
-			},
-			MarkdownDescription: "_Provider_ allowed values are: `internalServerError`, `sourceImageNotFound`, `osVersionNotSupported`, `sourceImageInvalid`, `sourceImageNotGeneralized`, `unknownFutureValue`, `vmAlreadyAzureAdjoined`, `paidSourceImageNotSupport`, `sourceImageNotSupportCustomizeVMName`, `sourceImageSizeExceedsLimitation`.",
-		},
 		"version": schema.StringAttribute{
 			Optional:            true,
 			MarkdownDescription: "The image version. For example, `0.0.1` and `1.5.13`. Read-only.",

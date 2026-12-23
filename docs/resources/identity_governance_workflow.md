@@ -109,11 +109,11 @@ resource "microsoft365wp_identity_governance_workflow" "test" {
 
 ### Read-Only
 
-- `created_by` (Attributes) The unique identifier of the Microsoft Entra user that created the [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta) object. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents an Azure Active Directory user object. Also see [Microsoft docs for user](https://learn.microsoft.com/en-us/graph/api/resources/intune-mam-user?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--created_by))
+- `created_by` (Attributes) The unique identifier of the Microsoft Entra user that created the [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta) object. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents a Microsoft Entra object. The **directoryObject** type is the base type for the following directory entity types generally referred to as directory objects:. Also see [Microsoft docs for directoryObject](https://learn.microsoft.com/en-us/graph/api/resources/directoryobject?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--created_by))
 - `created_date_time` (String) When the `workflow` was created. <br/> Supports `$filter`(`lt`, `le`, `gt`, `ge`, `eq`, `ne`) and `$orderby`.
 - `deleted_date_time` (String) When the workflow was deleted. <br/> Supports `$filter`(`lt`, `le`, `gt`, `ge`, `eq`, `ne`) and `$orderby`.
 - `id` (String) Identifier used for individually addressing a specific workflow. <br/> Supports `$filter`(`eq`, `ne`) and `$orderby`.
-- `last_modified_by` (Attributes) The user who last modified the [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta) object. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents an Azure Active Directory user object. Also see [Microsoft docs for user](https://learn.microsoft.com/en-us/graph/api/resources/intune-mam-user?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--last_modified_by))
+- `last_modified_by` (Attributes) The user who last modified the [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta) object. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents a Microsoft Entra object. The **directoryObject** type is the base type for the following directory entity types generally referred to as directory objects:. Also see [Microsoft docs for directoryObject](https://learn.microsoft.com/en-us/graph/api/resources/directoryobject?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--last_modified_by))
 - `last_modified_date_time` (String) The date time when the `workflow` was last modified. <br/> Supports `$filter`(`lt`, `le`, `gt`, `ge`, `eq`, `ne`) and `$orderby`.
 - `next_schedule_run_date_time` (String) The date time when the `workflow` is expected to run next based on the schedule interval, if there are any users matching the execution conditions. <br/> Supports `$filter`(`lt`,`gt`) and `$orderby`.
 - `quarantine_details` (Attributes) The current quarantine state of the workflow. Read-only. / Represents the read-only quarantine state of a [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta). This object is returned in the **quarantineDetails** property of a workflow when the workflow is automatically quarantined because a run exceeded the threshold conditions defined in its [quarantineConfiguration](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-quarantineconfiguration?view=graph-rest-beta). Also see [Microsoft docs for identityGovernance.quarantineDetails](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-quarantinedetails?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--quarantine_details))
@@ -371,7 +371,7 @@ Optional:
 
 Read-Only:
 
-- `id` (String) The user identifier.
+- `id` (String) The unique identifier for the object. For example, 12345678-9abc-def0-1234-56789abcde. The value of the **id** property is often but not exclusively in the form of a GUID; treat it as an opaque identifier and do not rely on it being a GUID. Key. Not nullable. Read-only.
 
 
 <a id="nestedatt--last_modified_by"></a>
@@ -379,7 +379,7 @@ Read-Only:
 
 Read-Only:
 
-- `id` (String) The user identifier.
+- `id` (String) The unique identifier for the object. For example, 12345678-9abc-def0-1234-56789abcde. The value of the **id** property is often but not exclusively in the form of a GUID; treat it as an opaque identifier and do not rely on it being a GUID. Key. Not nullable. Read-only.
 
 
 <a id="nestedatt--quarantine_details"></a>

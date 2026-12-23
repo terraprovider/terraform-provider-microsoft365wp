@@ -36,8 +36,9 @@ var (
 				SubActions: []generic.WriteSubAction{
 					&generic.WriteSubActionAllInOne{
 						WriteSubActionBase: generic.WriteSubActionBase{
-							Attributes: []string{"assignments"},
-							UriSuffix:  "assign",
+							Attributes:        []string{"assignments"},
+							UriSuffix:         "assign",
+							EmptyBeforeDelete: true,
 						},
 					},
 				},

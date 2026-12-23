@@ -77,14 +77,14 @@ output "microsoft365wp_identity_governance_workflow_version" {
 
 - `administration_scope_targets` (Attributes Set) The [administrative units](https://learn.microsoft.com/en-us/graph/api/resources/administrativeunit?view=graph-rest-beta) in the scope of the workflow. Optional. <br/> Supports `$expand`. <br/> Represents a Microsoft Entra object. The **directoryObject** type is the base type for the following directory entity types generally referred to as directory objects:. Also see [Microsoft docs for directoryObject](https://learn.microsoft.com/en-us/graph/api/resources/directoryobject?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--administration_scope_targets))
 - `category` (String) The category of the HR function supported by the workflows created using this template. A workflow can only belong to one category. <br/> Supports `$filter`(`eq`,`ne`) and `$orderby` <br/> _Provider_ allowed values are: `joiner`, `leaver`, `unknownFutureValue`, `mover`, `extensibility`.
-- `created_by` (Attributes) The user who created the workflow. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents an Azure Active Directory user object. Also see [Microsoft docs for user](https://learn.microsoft.com/en-us/graph/api/resources/intune-mam-user?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--created_by))
+- `created_by` (Attributes) The user who created the workflow. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents a Microsoft Entra object. The **directoryObject** type is the base type for the following directory entity types generally referred to as directory objects:. Also see [Microsoft docs for directoryObject](https://learn.microsoft.com/en-us/graph/api/resources/directoryobject?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--created_by))
 - `created_date_time` (String) The date time when the `workflow` was versioned. <br/> Supports `$filter`(`lt`, `le`, `gt`, `ge`, `eq`, `ne`) and `$orderby`.
 - `description` (String) The description of the `workflowversion`.
 - `display_name` (String) The display name of the `workflowversion`. <br/> Supports `$filter`(`eq`, `ne`) and `orderby`.
 - `execution_conditions` (Attributes) Conditions describing when to execute the workflow and the criteria to identify in-scope subject set. / The derived types of this abstract object are configured in the **executionConditions** property of the [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta), [workflowTemplate](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflowtemplate?view=graph-rest-beta), and [workflowVersion](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflowversion?view=graph-rest-beta) resources. Execution conditions define when a workflow runs and which users or subjects it targets. Also see [Microsoft docs for identityGovernance.workflowExecutionConditions](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflowexecutionconditions?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--execution_conditions))
 - `is_enabled` (Boolean) Whether the workflow is enabled or disabled. If this setting is `true`, the workflow can be run on demand or on schedule when **isSchedulingEnabled** is `true`. <br/> Supports `$filter`(`eq`, `ne`) and `orderBy`.
 - `is_scheduling_enabled` (Boolean) If `true`, the Lifecycle Workflow engine executes the workflow based on the schedule defined by tenant settings. Cannot be `true` for a disabled workflow (where **isEnabled** is `false`). <br/> Supports `$filter`(`eq`, `ne`) and `orderBy`.
-- `last_modified_by` (Attributes) The user who last modified the workflow. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents an Azure Active Directory user object. Also see [Microsoft docs for user](https://learn.microsoft.com/en-us/graph/api/resources/intune-mam-user?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--last_modified_by))
+- `last_modified_by` (Attributes) The user who last modified the workflow. <br/> Supports `$filter`(`eq`, `ne`) and `$expand`. <br/> Represents a Microsoft Entra object. The **directoryObject** type is the base type for the following directory entity types generally referred to as directory objects:. Also see [Microsoft docs for directoryObject](https://learn.microsoft.com/en-us/graph/api/resources/directoryobject?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--last_modified_by))
 - `last_modified_date_time` (String) The date time when the `workflow` was last modified. <br/> Supports `$filter`(`lt`, `le`, `gt`, `ge`, `eq`, `ne`) and `$orderby`.
 - `settings` (Attributes) The settings of the workflow version, including its quarantine configuration. / Represents the configurable settings of a [workflow](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow?view=graph-rest-beta) or a [workflowVersion](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflowversion?view=graph-rest-beta). This object is configured in the **settings** property of those resources. Also see [Microsoft docs for identityGovernance.workflowSetting](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflowsetting?view=graph-rest-beta). <br> (see [below for nested schema](#nestedatt--settings))
 - `target_subject_type` (String) _Provider_ allowed values are: `user`, `agentIdentity`, `unknownFutureValue`, `provisioningObject`.
@@ -103,7 +103,7 @@ Read-Only:
 
 Read-Only:
 
-- `id` (String) The user identifier.
+- `id` (String) The unique identifier for the object. For example, 12345678-9abc-def0-1234-56789abcde. The value of the **id** property is often but not exclusively in the form of a GUID; treat it as an opaque identifier and do not rely on it being a GUID. Key. Not nullable.
 
 
 <a id="nestedatt--execution_conditions"></a>
@@ -316,7 +316,7 @@ Read-Only:
 
 Read-Only:
 
-- `id` (String) The user identifier.
+- `id` (String) The unique identifier for the object. For example, 12345678-9abc-def0-1234-56789abcde. The value of the **id** property is often but not exclusively in the form of a GUID; treat it as an opaque identifier and do not rely on it being a GUID. Key. Not nullable.
 
 
 <a id="nestedatt--settings"></a>

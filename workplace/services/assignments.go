@@ -121,7 +121,10 @@ var deviceAndAppManagementAssignmentTargetDeviceAndAppManagementAssignmentTarget
 	"group",
 )
 
-func GetAssignmentChildResource(parentResource *generic.GenericResource, singleItemUseODataFilter bool) generic.GenericResource {
+// GetAssignmentChildResource returns a resource for single assignments of parentResource. modifySchemaFuncs can adapt the
+// schema, e.g. to add attributes that only the assignments of this parent have.
+func GetAssignmentChildResource(parentResource *generic.GenericResource, singleItemUseODataFilter bool,
+	modifySchemaFuncs ...func(*schema.Schema)) generic.GenericResource {
 
 	parentIdFieldName := fmt.Sprintf("%s_id", parentResource.TypeNameSuffix)
 
@@ -154,18 +157,23 @@ func GetAssignmentChildResource(parentResource *generic.GenericResource, singleI
 	targetAttribute.PlanModifiers = append(targetAttribute.PlanModifiers, objectplanmodifier.RequiresReplace())
 	attributes["target"] = targetAttribute
 
+	specificSchema := schema.Schema{
+		Attributes: attributes,
+		// segments separated by " ||| ": description, docs subcategory and the "Import" docs section (as generated
+		// by edmx2go for the other resources, see docs-templates-extra/resources.md.tmpl)
+		MarkdownDescription: fmt.Sprintf("An assignment of a `microsoft365wp_%s`.", parentResource.TypeNameSuffix) +
+			generic.GetSubcategorySuffixFromMarkdownDescription(parentResource.SpecificSchema.MarkdownDescription) +
+			fmt.Sprintf(" ||| Import is supported using an `import` block (or the `terraform import` command) with the "+
+				"values of `%[1]s`, `id`, separated by slashes:\n\n```terraform\nimport {\n  to = microsoft365wp_%[2]s_assignment.example\n"+
+				"  id = \"<%[1]s>/<id>\"\n}\n```", parentIdFieldName, parentResource.TypeNameSuffix),
+	}
+	for _, f := range modifySchemaFuncs {
+		f(&specificSchema)
+	}
+
 	return generic.GenericResource{
 		TypeNameSuffix: fmt.Sprintf("%s_assignment", parentResource.TypeNameSuffix),
-		SpecificSchema: schema.Schema{
-			Attributes: attributes,
-			// segments separated by " ||| ": description, docs subcategory and the "Import" docs section (as generated
-			// by edmx2go for the other resources, see docs-templates-extra/resources.md.tmpl)
-			MarkdownDescription: fmt.Sprintf("An assignment of a `microsoft365wp_%s`.", parentResource.TypeNameSuffix) +
-				generic.GetSubcategorySuffixFromMarkdownDescription(parentResource.SpecificSchema.MarkdownDescription) +
-				fmt.Sprintf(" ||| Import is supported using an `import` block (or the `terraform import` command) with the "+
-					"values of `%[1]s`, `id`, separated by slashes:\n\n```terraform\nimport {\n  to = microsoft365wp_%[2]s_assignment.example\n"+
-					"  id = \"<%[1]s>/<id>\"\n}\n```", parentIdFieldName, parentResource.TypeNameSuffix),
-		},
+		SpecificSchema: specificSchema,
 		AccessParams: generic.AccessParams{
 			BaseUri: parentResource.AccessParams.BaseUri,
 			ParentEntities: generic.ParentEntities{{

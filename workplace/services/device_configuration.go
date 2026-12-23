@@ -15,6 +15,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
@@ -57,6 +58,37 @@ var (
 	DeviceConfigurationPluralDataSource = generic.CreateGenericDataSourcePluralFromResource(
 		&DeviceConfigurationResource, "")
 )
+
+var (
+	DeviceConfigurationAssignmentResource           = GetAssignmentChildResource(&DeviceConfigurationResource, true, deviceConfigurationAssignmentModifySchema)
+	DeviceConfigurationAssignmentSingularDataSource = generic.CreateGenericDataSourceSingularFromResource(&DeviceConfigurationAssignmentResource)
+	DeviceConfigurationAssignmentPluralDataSource   = generic.CreateGenericDataSourcePluralFromResource(&DeviceConfigurationAssignmentResource, "")
+)
+
+// deviceConfigurationAssignmentModifySchema adapts the schema of the resource for single assignments of device
+// configurations that are managed elsewhere (GitHub #30). MS Graph has no route to GET a single assignment (400 "No
+// method match route template"), so the collection gets filtered by id instead (singleItemUseODataFilter).
+func deviceConfigurationAssignmentModifySchema(s *schema.Schema) {
+	// only "apply", as MS Graph accepts "remove" (201) but stores "apply", i.e. every plan would replace the assignment
+	s.Attributes["intent"] = schema.StringAttribute{
+		Optional:   true,
+		Validators: []validator.String{stringvalidator.OneOf("apply")},
+		PlanModifiers: []planmodifier.String{
+			wpdefaultvaluemodifier.StringDefaultValue("apply"),
+			stringplanmodifier.RequiresReplace(),
+		},
+		Computed:            true,
+		MarkdownDescription: "The admin intent for the profile. <br/> _Provider_ Note: MS Graph also defines `remove`, but silently stores `apply` instead, so the _provider_ does not accept it. <br/> _Provider_ allowed values are: `apply`. The _provider_ default value is `\"apply\"`.",
+	}
+	s.MarkdownDescription = strings.Replace(s.MarkdownDescription, " ||| ",
+		" Manages a single assignment and leaves all other assignments of the policy alone, e.g. for a policy (of any type) "+
+			"that is managed outside of this provider. All changes replace the assignment.\n\n"+
+			"Do not use it for policies that are managed with `microsoft365wp_device_configuration` or "+
+			"`microsoft365wp_device_configuration_custom`: Those resources always write the complete list of assignments of "+
+			"a policy and would remove assignments that are not part of their `assignments` attribute. Also do not enable "+
+			"`create_before_destroy`, as MS Graph derives the `id` from policy and group (i.e. the new assignment of a group "+
+			"has the same `id` as the one to be destroyed). ||| ", 1)
+}
 
 var deviceConfigurationResourceSchema = schema.Schema{
 	Attributes: map[string]schema.Attribute{ // deviceConfiguration
